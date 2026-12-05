@@ -27,5 +27,18 @@ All personal details, configurable placeholders, projects, skills, experience, a
 Items you can customize in seconds:
 - `PERSONAL_INFO.email` — your active email address
 - `PERSONAL_INFO.resumeUrl` — optional path to a static PDF in `public/` (when empty, a clean ATS-friendly PDF resume is generated automatically on click)
-- `PERSONAL_INFO.contactEndpoint` — optional Formspree / custom API endpoint for the contact form
+- `PERSONAL_INFO.contactEndpoint` — defaults to `/api/contact` (Vercel serverless function)
 - `EXPERIENCE_ITEMS` — company name and employment dates
+
+## Vercel Contact Form Setup (Resend)
+
+The contact form submits to [`api/contact.ts`](api/contact.ts), which runs automatically as a Vercel Serverless Function at `/api/contact`.
+
+1. Create a free account at [Resend](https://resend.com/) using `dnyaneshwarrale14@gmail.com` and create an API key.
+2. In your Vercel project → **Settings → Environment Variables**, add:
+   - `RESEND_API_KEY` = your Resend API key
+   - Optional: `CONTACT_TO_EMAIL` (defaults to `dnyaneshwarrale14@gmail.com`)
+   - Optional: `CONTACT_FROM_EMAIL` (defaults to `Portfolio Contact <onboarding@resend.dev>`)
+3. Redeploy on Vercel.
+
+> Note: Plain `npm run dev` runs Vite without `/api/*` serverless routes; use `npx vercel dev` locally or test on your Vercel deployment.

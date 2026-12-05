@@ -85,7 +85,16 @@ export const Contact: React.FC = () => {
           body: JSON.stringify(values),
         });
         if (!response.ok) {
-          throw new Error('Unable to send message right now. Please try email directly.');
+          let errorMessage = 'Unable to send message right now. Please try email directly.';
+          try {
+            const errorData = (await response.json()) as { error?: string };
+            if (errorData?.error) {
+              errorMessage = errorData.error;
+            }
+          } catch {
+            // Keep default fallback error message when response is not JSON
+          }
+          throw new Error(errorMessage);
         }
       } else {
         // Simulated async submission when no external backend endpoint is configured

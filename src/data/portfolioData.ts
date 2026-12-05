@@ -37,8 +37,8 @@ export const PERSONAL_INFO: PersonalConfig = {
   linkedinUrl: 'https://www.linkedin.com/in/dnyaneshwar-rale-5420a422a',
   // Optional: Drop your PDF in /public and set '/Dnyaneshwar_Rale_Resume.pdf'
   resumeUrl: '',
-  // Optional: Add a Formspree / backend endpoint URL (e.g. 'https://formspree.io/f/your-id')
-  contactEndpoint: '',
+  // Vercel serverless endpoint (/api/contact) or external Formspree/backend URL
+  contactEndpoint: '/api/contact',
 };
 
 export const HERO_METRICS = [
